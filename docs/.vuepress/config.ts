@@ -1,6 +1,6 @@
 import { defineUserConfig, PageHeader } from 'vuepress'
 import { viteBundler } from "@vuepress/bundler-vite";
-import { themeClassic } from "@vuepress/theme-classic";
+import { defaultTheme } from "@vuepress/theme-default";
 
 function htmlDecode(input: string): string {
   return input.replace("&#39;", "'").replace("&amp;", "&").replace("&quot;", '"')
@@ -25,25 +25,34 @@ export default defineUserConfig({
     fixedHeaders.forEach(header => fixPageHeader(header))
   },
 
-  bundler: viteBundler(),
+  // The theme helper imports a VuePress `@temp` module, which only resolves when
+  // it is bundled into the SSR build rather than loaded from node_modules.
+  bundler: viteBundler({ viteOptions: { ssr: { noExternal: ["@vuepress/theme-helper"] } } }),
 
-  theme: themeClassic({
-    logo: 'https://cdn.sierrasoftworks.com/logos/icon.png',
-    logoDark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
+  theme: defaultTheme({
+    logo: {
+      light: 'https://cdn.sierrasoftworks.com/logos/icon.png',
+      dark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
+    },
 
-    repo: "SierraSoftworks/voice-rs",
-    docsRepo: "SierraSoftworks/voice-rs",
-    docsDir: 'docs',
-    navbar: [
+    socialLinks: [
+      { icon: "github", link: "https://github.com/SierraSoftworks/voice-rs" },
+    ],
+
+    editLink: {
+      pattern: "https://github.com/SierraSoftworks/voice-rs/edit/main/docs/:path",
+      text: "Edit this page on GitHub",
+    },
+
+    nav: [
       {
         text: "Guide",
-        link: "/guide/",
-        children: [
-          '/guide/README.md',
-          '/guide/installation.md',
-          '/guide/permissions.md',
-          '/guide/validation.md',
-          '/guide/steam.md',
+        items: [
+          { link: '/guide/README.md' },
+          { link: '/guide/installation.md' },
+          { link: '/guide/permissions.md' },
+          { link: '/guide/validation.md' },
+          { link: '/guide/steam.md' },
         ]
       },
       {
@@ -74,36 +83,36 @@ export default defineUserConfig({
       '/guide/': [
         {
           text: "Guide",
-          children: [
-            '/guide/README.md',
-            '/guide/installation.md',
-            '/guide/permissions.md',
-            '/guide/validation.md',
-            '/guide/steam.md',
+          items: [
+            { link: '/guide/README.md' },
+            { link: '/guide/installation.md' },
+            { link: '/guide/permissions.md' },
+            { link: '/guide/validation.md' },
+            { link: '/guide/steam.md' },
           ]
         }
       ],
       '/profiles/': [
         {
           text: "Profiles",
-          children: [
-            '/profiles/README.md',
+          items: [
+            { link: '/profiles/README.md' },
           ]
         }
       ],
       '/grammar/': [
         {
           text: "Grammar",
-          children: [
-            '/grammar/README.md',
+          items: [
+            { link: '/grammar/README.md' },
           ]
         }
       ],
       '/keys/': [
         {
           text: "Keys",
-          children: [
-            '/keys/README.md',
+          items: [
+            { link: '/keys/README.md' },
           ]
         }
       ]
