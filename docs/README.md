@@ -1,12 +1,16 @@
 ---
-home: true
+type: home
 
-actions:
-    - text: Get Started
-      link: /guide/
-    - text: Download
-      link: https://github.com/SierraSoftworks/voice-rs/releases
-      type: secondary
+hero:
+    name: voice-orders
+    tagline: "Speak a phrase, press the keys: a Linux-native voice macro tool."
+    actions:
+        - theme: brand
+          text: Get Started
+          link: /guide/
+        - theme: alt
+          text: Download
+          link: https://github.com/SierraSoftworks/voice-rs/releases
 
 features:
     - title: Grammar Constrained Accuracy
